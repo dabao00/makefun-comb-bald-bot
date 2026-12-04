@@ -10,6 +10,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "Our pocket street map, only $4.99 — because even a homing pigeon deserves a backup plan for the days its instincts take the scenic route.";
 
+const CHAR_LIMIT = 199;
+const entryLen = [...ENTRY].length;
+if (ENTRY.trim().length === 0 || entryLen > CHAR_LIMIT || ENTRY.includes("\n")) {
+  console.error(
+    `Invalid entry: ${entryLen} chars (limit ${CHAR_LIMIT}), must be a non-blank single line within the limit.`,
+  );
+  process.exit(1);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
