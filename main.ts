@@ -1,0 +1,15 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+
+// Final line: a map sold to a homing pigeon — the bird that never needs
+// directions. The pitch stays dead straight (pocket map, $4.99, a backup
+// plan) and the laugh lands in the last few words, when the pigeon's
+// famously reliable instincts are caught taking the scenic route. It
+// avoids the comb/bald-man retread entirely: a fresh absurd pair with a
+// real price, a real reason and a nudge a buyer could act on. 137 chars,
+// limit 199.
+const ENTRY =
+  "Our pocket street map, only $4.99 — because even a homing pigeon deserves a backup plan for the days its instincts take the scenic route.";
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
